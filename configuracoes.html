@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações de Notificação - Natal Divulgações</title>
+    <meta name="description" content="Configure suas preferências de notificação para eventos em Natal/RN">
+    <meta name="canonical" content="https://nataldivulgacoes.com/configuracoes">
+    <meta property="og:title" content="Configurações - Natal Divulgações">
+    <meta property="og:description" content="Personalize suas notificações de eventos">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="index.html">Natal Divulgações</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="configuracoes.html" class="active">Minhas Notificações</a></li>
+                    <li><a href="#" onclick="toggleLogin()">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="settings-page">
+            <div class="container">
+                <h2>Configurações de Notificação</h2>
+                <p class="subtitle">Personalize como e quando você quer receber informações sobre eventos</p>
+
+                <form id="notification-settings" onsubmit="saveSettings(event)">
+                    <div class="settings-section">
+                        <h3>Canais de Notificação</h3>
+                        <p class="section-description">Escolha como você quer receber as notificações</p>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="email-notifications" checked autocomplete="off">
+                                <span class="checkmark"></span>
+                                <div class="checkbox-content">
+                                    <strong>📧 E-mail</strong>
+                                    <p>Receba notificações detalhadas por e-mail</p>
+                                </div>
+                            </label>
+                            
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="sms-notifications" autocomplete="off">
+                                <span class="checkmark"></span>
+                                <div class="checkbox-content">
+                                    <strong>📱 SMS</strong>
+                                    <p>Alertas rápidos por mensagem de texto</p>
+                                </div>
+                            </label>
+                            
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="push-notifications" checked autocomplete="off">
+                                <span class="checkmark"></span>
+                                <div class="checkbox-content">
+                                    <strong>🔔 Notificações Push</strong>
+                                    <p>Alertas instantâneos no seu dispositivo</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Categorias de Interesse</h3>
+                        <p class="section-description">Selecione os tipos de eventos que você quer acompanhar</p>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="categoria-cultura" checked autocomplete="off">
+                                <span class="checkmark"></span>
+                                <div class="checkbox-content">
+                                    <strong>🎭 Cultura</strong>
+                                    <p>Teatro, exposições, literatura, artes visuais</p>
+                                </div>
+                            </label>
+                            
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="categoria-musica" checked autocomplete="off">
+                                <span class="checkmark"></span>
+                                <div class="checkbox-content">
+                                    <strong>🎵 Música</strong>
+                                    <p>Shows, festivais, apresentações musicais</p>
+                                </div>
+                            </label>
+                            
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="categoria-esportes" autocomplete="off">
+                                <span class="checkmark"></span>
+                                <div class="checkbox-content">
+                                    <strong>⚽ Esportes</strong>
+                                    <p>Jogos, campeonatos, atividades esportivas</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Localização e Raio</h3>
+                        <p class="section-description">Defina a área geográfica de interesse</p>
+                        
+                        <div class="form-group">
+                            <label for="location-input">Sua localização:</label>
+                            <input type="text" id="location-input" placeholder="Ex: Ponta Negra, Natal - RN" value="Natal, RN" autocomplete="address-level2">
+                            <button type="button" onclick="getCurrentLocation()" class="btn-secondary">📍 Usar Localização Atual</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="radius-range">Raio de interesse: <span id="radius-value">25 km</span></label>
+                            <input type="range" id="radius-range" min="5" max="50" value="25" step="5" oninput="updateRadiusValue(this.value)" autocomplete="off">
+                            <div class="range-labels">
+                                <span>5 km</span>
+                                <span>50 km</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Frequência de Notificações</h3>
+                        <p class="section-description">Com que frequência você quer receber notificações</p>
+                        
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="frequency" value="immediate" checked autocomplete="off">
+                                <span class="radio-mark"></span>
+                                <div class="radio-content">
+                                    <strong>⚡ Imediata</strong>
+                                    <p>Receba notificações assim que novos eventos forem detectados</p>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-item">
+                                <input type="radio" name="frequency" value="daily" autocomplete="off">
+                                <span class="radio-mark"></span>
+                                <div class="radio-content">
+                                    <strong>📅 Diária</strong>
+                                    <p>Um resumo diário dos novos eventos (enviado às 9h)</p>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-item">
+                                <input type="radio" name="frequency" value="weekly" autocomplete="off">
+                                <span class="radio-mark"></span>
+                                <div class="radio-content">
+                                    <strong>📊 Semanal</strong>
+                                    <p>Resumo semanal enviado toda segunda-feira</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Horários Preferenciais</h3>
+                        <p class="section-description">Quando você prefere receber notificações</p>
+                        
+                        <div class="time-preferences">
+                            <div class="form-group">
+                                <label for="start-time">Não enviar antes de:</label>
+                                <input type="time" id="start-time" value="08:00" autocomplete="off">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="end-time">Não enviar depois de:</label>
+                                <input type="time" id="end-time" value="22:00" autocomplete="off">
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="weekend-notifications" checked autocomplete="off">
+                                <span class="checkmark"></span>
+                                <div class="checkbox-content">
+                                    <strong>Fins de semana</strong>
+                                    <p>Receber notificações aos sábados e domingos</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button type="submit" class="btn-primary">💾 Salvar Configurações</button>
+                        <button type="button" onclick="testNotification()" class="btn-secondary">🧪 Enviar Notificação de Teste</button>
+                        <button type="button" onclick="resetSettings()" class="btn-danger">🔄 Restaurar Padrões</button>
+                    </div>
+                </form>
+
+                <div class="privacy-section">
+                    <h3>Privacidade e Dados</h3>
+                    <p>Seus dados são tratados com total segurança e em conformidade com a LGPD.</p>
+                    <div class="privacy-actions">
+                        <button onclick="downloadData()" class="btn-secondary">📥 Baixar Meus Dados</button>
+                        <button onclick="deleteAccount()" class="btn-danger">🗑️ Excluir Conta</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Natal Divulgações. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="configuracoes.js"></script>
+</body>
+</html>
+

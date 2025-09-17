@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival de Música de Natal - Natal Divulgações</title>
+    <meta name="description" content="Detalhes do Festival de Música de Natal - 15 de Fevereiro na Arena das Dunas">
+    <meta name="canonical" content="https://nataldivulgacoes.com/evento/festival-musica">
+    <meta property="og:title" content="Festival de Música de Natal">
+    <meta property="og:description" content="Grande festival com artistas locais e nacionais">
+    <meta property="og:type" content="event">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="index.html">Natal Divulgações</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="configuracoes.html">Minhas Notificações</a></li>
+                    <li><a href="#" onclick="toggleLogin()">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="event-details">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Início</a> > <a href="eventos.html">Eventos</a> > Festival de Música de Natal
+                </div>
+
+                <div class="event-header">
+                    <div class="event-banner">
+                        <div class="category-tag musica">Música</div>
+                        <div class="event-status">Confirmado</div>
+                    </div>
+                    
+                    <div class="event-info">
+                        <h1>Festival de Música de Natal</h1>
+                        <div class="event-meta">
+                            <div class="meta-item">
+                                <span class="icon">📅</span>
+                                <div>
+                                    <strong>Data e Hora</strong>
+                                    <p>15 de Fevereiro, 2025 - 19:00 às 23:00</p>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="icon">📍</span>
+                                <div>
+                                    <strong>Local</strong>
+                                    <p>Arena das Dunas</p>
+                                    <p>Av. Prudente de Morais, 5121 - Lagoa Nova, Natal - RN</p>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <span class="icon">🎫</span>
+                                <div>
+                                    <strong>Ingressos</strong>
+                                    <p>R$ 50,00 - R$ 200,00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-content">
+                    <div class="main-content">
+                        <section class="description">
+                            <h2>Sobre o Evento</h2>
+                            <p>O Festival de Música de Natal é um dos maiores eventos musicais do Rio Grande do Norte, reunindo artistas locais e nacionais em uma noite inesquecível. Com mais de 20 apresentações, o festival celebra a diversidade musical brasileira com shows de MPB, rock, pop, forró e música eletrônica.</p>
+                            
+                            <p>Este ano, o evento contará com a participação especial de grandes nomes da música nacional, além de dar espaço para novos talentos potiguares. A Arena das Dunas será transformada em um verdadeiro palco a céu aberto, com estrutura de som e iluminação de última geração.</p>
+
+                            <h3>Atrações Confirmadas</h3>
+                            <ul class="attractions-list">
+                                <li>🎤 Banda Nacional Famosa - Headliner</li>
+                                <li>🎸 Grupo de Rock Local</li>
+                                <li>🎹 Pianista Clássico</li>
+                                <li>🥁 DJ Set Eletrônico</li>
+                                <li>🎺 Orquestra Sinfônica do RN</li>
+                            </ul>
+
+                            <h3>Estrutura do Evento</h3>
+                            <ul class="facilities-list">
+                                <li>✅ Palco principal com 500m²</li>
+                                <li>✅ Sistema de som profissional</li>
+                                <li>✅ Praça de alimentação com 15 opções</li>
+                                <li>✅ Estacionamento gratuito</li>
+                                <li>✅ Acessibilidade completa</li>
+                                <li>✅ Segurança 24h</li>
+                            </ul>
+                        </section>
+
+                        <section class="location-map">
+                            <h2>Localização</h2>
+                            <div class="map-placeholder">
+                                <p>🗺️ Mapa Interativo</p>
+                                <p>Arena das Dunas - Lagoa Nova</p>
+                                <button onclick="openDirections()" class="btn-secondary">Como Chegar</button>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="sidebar">
+                        <div class="action-card">
+                            <h3>Ações Rápidas</h3>
+                            <button onclick="buyTickets()" class="btn-primary full-width">🎫 Comprar Ingressos</button>
+                            <button onclick="addToCalendar()" class="btn-secondary full-width">📅 Adicionar ao Calendário</button>
+                            <button onclick="shareEvent()" class="btn-secondary full-width">📤 Compartilhar</button>
+                            <button onclick="saveEvent('festival-musica')" class="btn-secondary full-width">💾 Salvar Evento</button>
+                        </div>
+
+                        <div class="organizer-card">
+                            <h3>Organizador</h3>
+                            <div class="organizer-info">
+                                <strong>Produtora Musical XYZ</strong>
+                                <p>📧 contato@produtoraxyz.com</p>
+                                <p>📱 (84) 99999-9999</p>
+                                <button onclick="contactOrganizer()" class="btn-secondary">Entrar em Contato</button>
+                            </div>
+                        </div>
+
+                        <div class="related-events">
+                            <h3>Eventos Relacionados</h3>
+                            <div class="related-event">
+                                <h4>Show de Forró Tradicional</h4>
+                                <p>28 de Fevereiro - Centro de Convenções</p>
+                                <button onclick="viewEventDetails('show-forro')" class="btn-link">Ver Detalhes</button>
+                            </div>
+                            <div class="related-event">
+                                <h4>Festival de Teatro</h4>
+                                <p>05 de Março - Teatro Alberto Maranhão</p>
+                                <button onclick="viewEventDetails('festival-teatro')" class="btn-link">Ver Detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Natal Divulgações. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="evento-detalhes.js"></script>
+</body>
+</html>
+

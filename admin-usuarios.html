@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Usuários - Natal Divulgações</title>
+    <meta name="description" content="Gerenciar usuários do Natal Divulgações">
+    <meta name="canonical" content="https://nataldivulgacoes.com/admin/usuarios">
+    <meta property="og:title" content="Gestão de Usuários - Natal Divulgações">
+    <meta property="og:description" content="Painel de gestão de usuários">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body class="admin-layout">
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p>Natal Divulgações</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin-dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="admin-eventos.html">📅 Gestão de Eventos</a></li>
+                    <li><a href="admin-usuarios.html" class="active">👥 Gestão de Usuários</a></li>
+                    <li><a href="admin-metricas.html">📈 Métricas Detalhadas</a></li>
+                    <li><a href="admin-configuracoes.html">⚙️ Configurações</a></li>
+                    <li><a href="index.html" class="logout">🚪 Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1>Gestão de Usuários</h1>
+                <div class="header-actions">
+                    <button onclick="exportUsers()" class="btn-secondary">📊 Exportar</button>
+                    <button onclick="sendBulkNotification()" class="btn-primary">📧 Notificação em Massa</button>
+                </div>
+            </header>
+
+            <div class="users-content">
+                <div class="users-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Total de Usuários</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">980</div>
+                        <div class="stat-label">Usuários Ativos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">Novos este Mês</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">267</div>
+                        <div class="stat-label">Inativos</div>
+                    </div>
+                </div>
+
+                <div class="users-filters">
+                    <div class="filter-group">
+                        <label for="status-filter">Status:</label>
+                        <select id="status-filter" onchange="filterUsers()" autocomplete="off">
+                            <option value="all">Todos</option>
+                            <option value="active">Ativos</option>
+                            <option value="inactive">Inativos</option>
+                            <option value="unsubscribed">Descadastrados</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="category-filter">Interesse:</label>
+                        <select id="category-filter" onchange="filterUsers()" autocomplete="off">
+                            <option value="all">Todas Categorias</option>
+                            <option value="musica">Música</option>
+                            <option value="cultura">Cultura</option>
+                            <option value="esportes">Esportes</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="search-users">Buscar:</label>
+                        <input type="text" id="search-users" placeholder="Nome ou e-mail..." oninput="searchUsers()" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="select-all" onchange="toggleSelectAll()">
+                                </th>
+                                <th>Usuário</th>
+                                <th>Status</th>
+                                <th>Interesses</th>
+                                <th>Engajamento</th>
+                                <th>Cadastro</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+
+
+
+                                <td>
+                                    <input type="checkbox" class="user-checkbox" value="user1">
+                                </td>
+                                <td>
+                                    <div class="user-info">
+                                        <strong>Maria Silva</strong>
+                                        <p>maria.silva@email.com</p>
+                                        <p>📱 (84) 99999-1234</p>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge active">Ativo</span></td>
+                                <td>
+                                    <div class="interests">
+                                        <span class="interest-tag musica">Música</span>
+                                        <span class="interest-tag cultura">Cultura</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="engagement-stats">
+                                        <div>📧 45 enviados | 32 abertos</div>
+                                        <div>🔗 18 cliques</div>
+                                        <div class="engagement-rate">Taxa: 71%</div>
+                                    </div>
+                                </td>
+                                <td>15/12/2024</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="viewUser('user1')" class="btn-icon" title="Ver Detalhes">👁️</button>
+                                        <button onclick="editUser('user1')" class="btn-icon" title="Editar">✏️</button>
+                                        <button onclick="suspendUser('user1')" class="btn-icon warning" title="Suspender">⏸️</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="user-checkbox" value="user2">
+                                </td>
+                                <td>
+                                    <div class="user-info">
+                                        <strong>João Santos</strong>
+                                        <p>joao.santos@email.com</p>
+                                        <p>📱 (84) 98888-5678</p>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge active">Ativo</span></td>
+                                <td>
+                                    <div class="interests">
+                                        <span class="interest-tag esportes">Esportes</span>
+                                        <span class="interest-tag musica">Música</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="engagement-stats">
+                                        <div>📧 38 enviados | 25 abertos</div>
+                                        <div>🔗 12 cliques</div>
+                                        <div class="engagement-rate">Taxa: 66%</div>
+                                    </div>
+                                </td>
+                                <td>08/01/2025</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="viewUser('user2')" class="btn-icon" title="Ver Detalhes">👁️</button>
+                                        <button onclick="editUser('user2')" class="btn-icon" title="Editar">✏️</button>
+                                        <button onclick="suspendUser('user2')" class="btn-icon warning" title="Suspender">⏸️</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="user-checkbox" value="user3">
+                                </td>
+                                <td>
+                                    <div class="user-info">
+                                        <strong>Ana Costa</strong>
+                                        <p>ana.costa@email.com</p>
+                                        <p>📱 (84) 97777-9012</p>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge inactive">Inativo</span></td>
+                                <td>
+                                    <div class="interests">
+                                        <span class="interest-tag cultura">Cultura</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="engagement-stats">
+                                        <div>📧 22 enviados | 8 abertos</div>
+                                        <div>🔗 3 cliques</div>
+                                        <div class="engagement-rate low">Taxa: 36%</div>
+                                    </div>
+                                </td>
+                                <td>03/11/2024</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="viewUser('user3')" class="btn-icon" title="Ver Detalhes">👁️</button>
+                                        <button onclick="editUser('user3')" class="btn-icon" title="Editar">✏️</button>
+                                        <button onclick="reactivateUser('user3')" class="btn-icon success" title="Reativar">▶️</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="user-checkbox" value="user4">
+                                </td>
+                                <td>
+                                    <div class="user-info">
+                                        <strong>Carlos Oliveira</strong>
+                                        <p>carlos.oliveira@email.com</p>
+                                        <p>📱 (84) 96666-3456</p>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge unsubscribed">Descadastrado</span></td>
+                                <td>
+                                    <div class="interests">
+                                        <span class="interest-tag musica">Música</span>
+                                        <span class="interest-tag esportes">Esportes</span>
+                                        <span class="interest-tag cultura">Cultura</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="engagement-stats">
+                                        <div>📧 67 enviados | 45 abertos</div>
+                                        <div>🔗 28 cliques</div>
+                                        <div class="engagement-rate">Taxa: 67%</div>
+                                    </div>
+                                </td>
+                                <td>20/09/2024</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="viewUser('user4')" class="btn-icon" title="Ver Detalhes">👁️</button>
+                                        <button onclick="deleteUser('user4')" class="btn-icon danger" title="Excluir Dados">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button onclick="previousPage()" id="prev-btn">← Anterior</button>
+                    <span id="page-info">Página 1 de 25</span>
+                    <button onclick="nextPage()" id="next-btn">Próxima →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Detalhes do Usuário -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modal-title">Detalhes do Usuário</h2>
+                <button onclick="closeModal()" class="close-btn">✕</button>
+            </div>
+            
+            <div class="user-details">
+                <div class="user-profile">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-info">
+                            <h3>Maria Silva</h3>
+                            <p>maria.silva@email.com</p>
+                            <p>📱 (84) 99999-1234</p>
+                            <span class="status-badge active">Ativo</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <strong>Cadastro:</strong>
+                            <span>15/12/2024</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>Última Atividade:</strong>
+                            <span>Hoje, 14:30</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>Localização:</strong>
+                            <span>Ponta Negra, Natal - RN</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>Raio de Interesse:</strong>
+                            <span>25 km</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-preferences">
+                    <h4>Preferências de Notificação</h4>
+                    <div class="preferences-grid">
+                        <div class="pref-item">
+                            <strong>Canais:</strong>
+                            <div class="channels">
+                                <span class="channel active">📧 E-mail</span>
+                                <span class="channel inactive">📱 SMS</span>
+                                <span class="channel active">🔔 Push</span>
+                            </div>
+                        </div>
+                        <div class="pref-item">
+                            <strong>Categorias:</strong>
+                            <div class="categories">
+                                <span class="interest-tag musica">Música</span>
+                                <span class="interest-tag cultura">Cultura</span>
+                            </div>
+                        </div>
+                        <div class="pref-item">
+                            <strong>Frequência:</strong>
+                            <span>Imediata</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-engagement">
+                    <h4>Histórico de Engajamento</h4>
+                    <div class="engagement-chart">
+                        <div class="chart-bars">
+                            <div class="engagement-bar">
+                                <span class="bar-label">E-mails Enviados</span>
+                                <div class="bar-fill" style="width: 90%;">45</div>
+                            </div>
+                            <div class="engagement-bar">
+                                <span class="bar-label">E-mails Abertos</span>
+                                <div class="bar-fill" style="width: 64%;">32</div>
+                            </div>
+                            <div class="engagement-bar">
+                                <span class="bar-label">Links Clicados</span>
+                                <div class="bar-fill" style="width: 36%;">18</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button onclick="editUser('user1')" class="btn-primary">✏️ Editar Usuário</button>
+                <button onclick="sendPersonalNotification('user1')" class="btn-secondary">📧 Enviar Notificação</button>
+                <button onclick="closeModal()" class="btn-secondary">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-usuarios.js"></script>
+</body>
+</html>
+

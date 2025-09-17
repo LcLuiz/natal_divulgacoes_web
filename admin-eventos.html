@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Eventos - Natal Divulgações</title>
+    <meta name="description" content="Gerenciar eventos do Natal Divulgações">
+    <meta name="canonical" content="https://nataldivulgacoes.com/admin/eventos">
+    <meta property="og:title" content="Gestão de Eventos - Natal Divulgações">
+    <meta property="og:description" content="Painel de gestão de eventos">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body class="admin-layout">
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p>Natal Divulgações</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin-dashboard.html">📊 Dashboard</a></li>
+                    <li><a href="admin-eventos.html" class="active">📅 Gestão de Eventos</a></li>
+                    <li><a href="admin-usuarios.html">👥 Gestão de Usuários</a></li>
+                    <li><a href="admin-metricas.html">📈 Métricas Detalhadas</a></li>
+                    <li><a href="admin-configuracoes.html">⚙️ Configurações</a></li>
+                    <li><a href="index.html" class="logout">🚪 Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1>Gestão de Eventos</h1>
+                <div class="header-actions">
+                    <button onclick="addNewEvent()" class="btn-primary">➕ Novo Evento</button>
+                    <button onclick="importEvents()" class="btn-secondary">📥 Importar</button>
+                </div>
+            </header>
+
+            <div class="events-content">
+                <div class="events-filters">
+                    <div class="filter-group">
+                        <label for="status-filter">Status:</label>
+                        <select id="status-filter" onchange="filterEvents()" autocomplete="off">
+                            <option value="all">Todos</option>
+                            <option value="active">Ativos</option>
+                            <option value="draft">Rascunho</option>
+                            <option value="cancelled">Cancelados</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="category-filter">Categoria:</label>
+                        <select id="category-filter" onchange="filterEvents()" autocomplete="off">
+                            <option value="all">Todas</option>
+                            <option value="musica">Música</option>
+                            <option value="cultura">Cultura</option>
+                            <option value="esportes">Esportes</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="search-events">Buscar:</label>
+                        <input type="text" id="search-events" placeholder="Nome do evento..." oninput="searchEvents()" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="events-table-container">
+                    <table class="events-table">
+                        <thead>
+                            <tr>
+                                <th>Evento</th>
+                                <th>Data</th>
+                                <th>Categoria</th>
+                                <th>Local</th>
+                                <th>Status</th>
+                                <th>Notificações</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="event-info">
+                                        <strong>Festival de Música de Natal</strong>
+                                        <p>Grande festival com artistas locais...</p>
+                                    </div>
+                                </td>
+                                <td>15/02/2025<br>19:00</td>
+                                <td><span class="category-tag musica">Música</span></td>
+                                <td>Arena das Dunas</td>
+                                <td><span class="status-badge active">Ativo</span></td>
+                                <td>1,247 enviadas</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="editEvent('festival-musica')" class="btn-icon" title="Editar">✏️</button>
+                                        <button onclick="duplicateEvent('festival-musica')" class="btn-icon" title="Duplicar">📋</button>
+                                        <button onclick="deleteEvent('festival-musica')" class="btn-icon danger" title="Excluir">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="event-info">
+                                        <strong>Exposição de Arte Moderna</strong>
+                                        <p>Exposição com obras de artistas...</p>
+                                    </div>
+                                </td>
+                                <td>20/02/2025<br>14:00</td>
+                                <td><span class="category-tag cultura">Cultura</span></td>
+                                <td>Centro Cultural</td>
+                                <td><span class="status-badge active">Ativo</span></td>
+                                <td>892 enviadas</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="editEvent('expo-arte')" class="btn-icon" title="Editar">✏️</button>
+                                        <button onclick="duplicateEvent('expo-arte')" class="btn-icon" title="Duplicar">📋</button>
+                                        <button onclick="deleteEvent('expo-arte')" class="btn-icon danger" title="Excluir">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="event-info">
+                                        <strong>Campeonato de Surf</strong>
+                                        <p>Campeonato estadual de surf...</p>
+                                    </div>
+                                </td>
+                                <td>25/02/2025<br>08:00</td>
+                                <td><span class="category-tag esportes">Esportes</span></td>
+                                <td>Praia de Ponta Negra</td>
+                                <td><span class="status-badge draft">Rascunho</span></td>
+                                <td>0 enviadas</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="editEvent('campeonato-surf')" class="btn-icon" title="Editar">✏️</button>
+                                        <button onclick="duplicateEvent('campeonato-surf')" class="btn-icon" title="Duplicar">📋</button>
+                                        <button onclick="deleteEvent('campeonato-surf')" class="btn-icon danger" title="Excluir">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="event-info">
+                                        <strong>Show de Rock Cancelado</strong>
+                                        <p>Show cancelado por problemas técnicos...</p>
+                                    </div>
+                                </td>
+                                <td>18/02/2025<br>21:00</td>
+                                <td><span class="category-tag musica">Música</span></td>
+                                <td>Ginásio Nélio Dias</td>
+                                <td><span class="status-badge cancelled">Cancelado</span></td>
+                                <td>567 enviadas</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button onclick="editEvent('show-rock')" class="btn-icon" title="Editar">✏️</button>
+                                        <button onclick="duplicateEvent('show-rock')" class="btn-icon" title="Duplicar">📋</button>
+                                        <button onclick="deleteEvent('show-rock')" class="btn-icon danger" title="Excluir">🗑️</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button onclick="previousPage()" id="prev-btn">← Anterior</button>
+                    <span id="page-info">Página 1 de 8</span>
+                    <button onclick="nextPage()" id="next-btn">Próxima →</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Adicionar/Editar Evento -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Novo Evento</h2>
+                <button onclick="closeModal()" class="close-btn">✕</button>
+            </div>
+            
+            <form id="event-form" onsubmit="saveEvent(event)">
+                <div class="form-section">
+                    <h3>Informações Básicas</h3>
+                    
+                    <div class="form-group">
+                        <label for="event-title">Título do Evento:</label>
+                        <input type="text" id="event-title" required autocomplete="off">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-description">Descrição:</label>
+                        <textarea id="event-description" rows="4" autocomplete="off"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-category">Categoria:</label>
+                            <select id="event-category" required autocomplete="off">
+                                <option value="">Selecione...</option>
+                                <option value="musica">Música</option>
+                                <option value="cultura">Cultura</option>
+                                <option value="esportes">Esportes</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-status">Status:</label>
+                            <select id="event-status" autocomplete="off">
+                                <option value="draft">Rascunho</option>
+                                <option value="active">Ativo</option>
+                                <option value="cancelled">Cancelado</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Data e Hora</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Data:</label>
+                            <input type="date" id="event-date" required autocomplete="off">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-time">Hora de Início:</label>
+                            <input type="time" id="event-time" required autocomplete="off">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-end-time">Hora de Término:</label>
+                            <input type="time" id="event-end-time" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Localização</h3>
+                    
+                    <div class="form-group">
+                        <label for="event-venue">Local:</label>
+                        <input type="text" id="event-venue" required autocomplete="off">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-address">Endereço Completo:</label>
+                        <input type="text" id="event-address" autocomplete="address-line1">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">💾 Salvar Evento</button>
+                    <button type="button" onclick="closeModal()" class="btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-eventos.js"></script>
+</body>
+</html>
+
